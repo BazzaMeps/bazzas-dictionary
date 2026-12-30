@@ -309,6 +309,67 @@ details.settings{margin-top:14px}
 details.settings h3{margin:18px 0 0;font-size:1rem}
 details.settings .lbl{display:block;margin:12px 0 6px}
 .btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
+/* Lingo */
+.lg-wrap{padding:14px}
+.lg-top{margin-bottom:10px;font-weight:700;color:#fff}
+.lg-board{display:grid;gap:5px;max-width:calc(var(--n) * 58px);margin:0 auto}
+.lg-row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}
+.lg-row.reveal{margin-top:6px}
+.lg-t{aspect-ratio:1;display:grid;place-items:center;border-radius:4px;background:#13224a;color:#fff;font-weight:800;text-transform:uppercase;
+  font-size:clamp(1.1rem,6vw,1.7rem);position:relative;z-index:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.lg-row.cur .lg-t{background:#0c1838;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.lg-t.ghost{color:rgba(255,255,255,.35)}
+.lg-t.hit{background:#d22f27;box-shadow:none}
+.lg-t.near::before{content:"";position:absolute;inset:8%;border-radius:50%;background:#f2c230;z-index:-1}
+.lg-t.near{color:#1c2e5a}
+.lg-t.miss{background:#26365f;color:#b9c3dc}
+.lg-t.lost{background:repeating-linear-gradient(45deg,#13224a 0 6px,#1a2c58 6px 12px)}
+.lg-t.ans{background:#f6f3ea;color:#1c2e5a}
+.lg-row.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){.lg-row.shake,.bee-word.shake{animation:none}}
+.lg-keys{margin-top:12px;display:grid;gap:6px;user-select:none}
+.kb-row{display:flex;gap:4px;justify-content:center}
+.kb{flex:1 1 0;min-width:0;max-width:44px;height:48px;border:0;border-radius:6px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);
+  font:inherit;font-weight:700;text-transform:uppercase;cursor:pointer;touch-action:manipulation;padding:0}
+.kb.wide{flex:1.6 1 0;max-width:70px;font-size:.8rem;text-transform:none}
+.kb.hit{background:#d22f27;color:#fff;box-shadow:none}
+.kb.near{background:#f2c230;color:#1c2e5a;box-shadow:none}
+.kb.miss{background:var(--line);color:var(--muted);box-shadow:none;opacity:.7}
+.lg-key-hit{color:#d22f27} .lg-key-near{color:#b58a00}
+:root[data-theme="dark"] .lg-key-near{color:var(--clock)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lg-key-near{color:var(--clock)}}
+/* Spelling Bee */
+.bee-msg{min-height:1.5em;margin:10px 0 4px;font-weight:600;text-align:center}
+.bee-msg.ok{color:var(--good)} .bee-msg.no{color:var(--bad)}
+.bee-rank{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.bee-rank b{min-width:6.5em}
+.bee-dots{flex:1;display:flex;justify-content:space-between;align-items:center;position:relative}
+.bee-dots::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line);z-index:0}
+.bee-dots span{width:10px;height:10px;border-radius:50%;background:var(--line);position:relative;z-index:1}
+.bee-dots span.on{background:var(--clock)}
+.bee-dots span.now{width:22px;height:22px;box-shadow:0 0 0 3px color-mix(in srgb,var(--clock) 35%,transparent)}
+.bee-score{min-width:2.5em;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.bee-word{min-height:2.2em;text-align:center;font-size:clamp(1.5rem,7vw,2rem);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:6px 0 8px}
+.bee-word .c{color:#d9a400}
+.bee-word .x{color:var(--muted)}
+.bee-word .ph{font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.bee-word.shake{animation:shake .35s}
+.hive{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:0 auto}
+.hex{position:absolute;width:36%;aspect-ratio:1/0.866;border:0;padding:0;cursor:pointer;background:var(--line);color:var(--ink);
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);font:inherit;font-weight:800;font-size:clamp(1.3rem,6.5vw,1.8rem);text-transform:uppercase;touch-action:manipulation}
+.hex:active{filter:brightness(.9)}
+.hex.centre{background:#f2c230;color:#1c2e5a}
+.hex:nth-child(1){left:32%;top:34.4%} .hex:nth-child(2){left:32%;top:1.3%} .hex:nth-child(3){left:60.6%;top:17.9%}
+.hex:nth-child(4){left:60.6%;top:50.9%} .hex:nth-child(5){left:32%;top:67.5%} .hex:nth-child(6){left:3.4%;top:50.9%} .hex:nth-child(7){left:3.4%;top:17.9%}
+.bee-btns{justify-content:center}
+.bee-btns .btn{flex:0 1 auto;min-width:5.5em}
+.chip.pg{font-weight:800;border-color:#d9a400;box-shadow:inset 0 0 0 1px #d9a400}
+.bee-grid{border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
+.bee-grid th,.bee-grid td{padding:4px 8px;text-align:center}
+.bee-grid tr:first-child th{color:var(--muted);font-weight:600}
+.bee-grid td{border-top:1px solid var(--line)}
+#beeAll h3{font-size:1rem;margin:16px 0 8px}
 </style>
 </head>
 <body>
@@ -323,7 +384,7 @@ details.settings .lbl{display:block;margin:12px 0 6px}
       <button role="tab" aria-selected="false" data-tab="define">Define</button>
       <button role="tab" aria-selected="false" data-tab="unscramble">Unscramble</button>
       <button role="tab" aria-selected="false" data-tab="crossword">Puzzles</button>
-      <button role="tab" aria-selected="false" data-tab="countdown">Countdown</button>
+      <button role="tab" aria-selected="false" data-tab="countdown">Games</button>
     </nav>
   </div>
 </header>
@@ -578,6 +639,49 @@ details.settings .lbl{display:block;margin:12px 0 6px}
       <button aria-pressed="true" data-cd="letters">Letters</button>
       <button aria-pressed="false" data-cd="numbers">Numbers</button>
       <button aria-pressed="false" data-cd="conundrum">Conundrum</button>
+      <button aria-pressed="false" data-cd="lingo">Lingo</button>
+      <button aria-pressed="false" data-cd="bee">Spelling Bee</button>
+    </div>
+
+    <div id="cd-lingo" hidden>
+      <div class="cd-board lg-wrap">
+        <div class="cd-meta lg-top"><span id="lgRound">Lingo</span><span id="lgScore"></span></div>
+        <div class="lg-board" id="lgBoard"></div>
+        <div class="clock" aria-hidden="true"><div id="lgBar"></div></div>
+        <div class="cd-meta"><span>First letter's free. Five goes a word.</span><span id="lgTime"></span></div>
+      </div>
+      <div id="lgPlay" hidden>
+        <div class="verdict" id="lgMsg" role="status"></div>
+        <div id="lgMeaning" style="margin-top:8px"></div>
+        <div class="lg-keys" id="lgKeys"></div>
+        <div class="row cd-controls">
+          <button class="btn ghost" id="lgHint">Reveal a letter (−10)</button>
+          <button class="btn" id="lgNext" hidden>Next word</button>
+        </div>
+      </div>
+      <div class="row cd-controls"><button class="btn" id="lgNew">Start Lingo</button></div>
+      <div class="opts"><label><input type="checkbox" id="lgTimed"> Against the clock (15 seconds a go)</label></div>
+      <p class="hint">Three words: 4, 5 and 6 letters. <b class="lg-key-hit">Red square</b>: right letter, right place. <b class="lg-key-near">Yellow circle</b>: in the word, wrong place. Score 10 points a letter, plus 10 for every go you don't need.</p>
+    </div>
+
+    <div id="cd-bee" hidden>
+      <div class="row cd-controls" style="margin-top:0"><button class="btn" id="beeNew">New hive</button></div>
+      <div class="bee-msg" id="beeMsg" role="status"></div>
+      <div id="beePlay" hidden>
+        <div class="bee-rank"><b id="beeRank"></b><div class="bee-dots" id="beeDots"></div><span class="bee-score" id="beeScore"></span></div>
+        <div class="bee-word" id="beeWord"></div>
+        <div class="hive" id="beeHive"></div>
+        <div class="row cd-controls bee-btns">
+          <button class="btn ghost" id="beeDel">Delete</button>
+          <button class="btn ghost" id="beeShuffle" aria-label="Shuffle the letters">⟳</button>
+          <button class="btn" id="beeEnter">Enter</button>
+        </div>
+        <details class="more"><summary id="beeCount"></summary><div class="chips" id="beeFound" style="margin-top:10px"></div></details>
+        <details class="more"><summary>Hints</summary><div id="beeHints"></div></details>
+        <div class="row cd-controls"><button class="btn ghost" id="beeGiveUp">Show the words I missed</button></div>
+        <div id="beeAll"></div>
+      </div>
+      <p class="hint">Make words of 4 or more letters from the hive. Every word must use the centre letter, and letters can be used more than once. 4-letter words score 1, longer words a point per letter, and a pangram (all seven letters) 7 extra.</p>
     </div>
 
     <div id="cd-letters">
@@ -3231,6 +3335,9 @@ function showCd(mode){
   $("cd-letters").hidden = mode !== "letters";
   $("cd-numbers").hidden = mode !== "numbers";
   $("cd-conundrum").hidden = mode !== "conundrum";
+  $("cd-lingo").hidden = mode !== "lingo";
+  $("cd-bee").hidden = mode !== "bee";
+  const on = document.querySelector(`[data-cd="${mode}"]`); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
   store.set("bd-cd", mode);
 }
 document.querySelectorAll("[data-cd]").forEach(b => b.addEventListener("click", () => showCd(b.dataset.cd)));
@@ -3785,6 +3892,8 @@ const STATS0 = () => ({
   numbers: { played: 0, exact: 0, points: 0, dist: 0 },
   conundrum: { played: 0, solved: 0, best: 0 },
   solved: { sudoku: 0, abc: 0, nono: 0, binary: 0 },
+  lingo: { games: 0, solved: 0, words: 0, best: 0 },
+  bee: { puzzles: 0, words: 0, pangrams: 0, bestRank: 0 },
   lookups: 0, since: dayKey()
 });
 function stats(){
@@ -3799,7 +3908,9 @@ function stats(){
 function bump(fn){ const s = stats(); fn(s); store.set("bd-stats", s); if (!$("tab-today").hidden) renderToday(); }
 
 /* ================= DAILY CHALLENGE ================= */
-const DAILY_PARTS = ["letters", "numbers", "conundrum", "bonus"];
+const DAILY_PARTS = ["letters", "numbers", "conundrum", "bonus", "lingo"];
+const LINGO_FROM = "2026-12-31";        // days before this didn't have a daily Lingo, so it isn't needed for them
+const partsFor = key => key && key < LINGO_FROM ? DAILY_PARTS.filter(p => p !== "lingo") : DAILY_PARTS;
 const BONUS_NAME = { binary: "Binary", nono: "Nonogram", abc: "ABC Logic" };
 let DAILY_ACTIVE = null;          // { key, part } while a daily round is being played
 const dailyCache = {};
@@ -3819,13 +3930,13 @@ function partState(rec){
   if (rec.timed && Date.now() - rec.started > 45000) return "missed";
   return "started";
 }
-const dayComplete = rec => DAILY_PARTS.every(p => ["done", "missed"].includes(partState((rec || {})[p])));
+const dayComplete = (rec, key) => partsFor(key).every(p => ["done", "missed"].includes(partState((rec || {})[p])));
 function streaks(){
   const all = dailyAll();
   let d = new Date(), cur = 0;
-  if (!dayComplete(all[dayKey(d)])) d.setDate(d.getDate() - 1);
-  while (dayComplete(all[dayKey(d)])) { cur++; d.setDate(d.getDate() - 1); }
-  const days = Object.keys(all).filter(k => dayComplete(all[k])).sort();
+  if (!dayComplete(all[dayKey(d)], dayKey(d))) d.setDate(d.getDate() - 1);
+  while (dayComplete(all[dayKey(d)], dayKey(d))) { cur++; d.setDate(d.getDate() - 1); }
+  const days = Object.keys(all).filter(k => dayComplete(all[k], k)).sort();
   let best = 0, run = 0, prev = null;
   for (const k of days) {
     const dt = keyToDate(k);
@@ -3882,6 +3993,7 @@ document.addEventListener("click", e => { if (e.target.closest(".back-today")) {
 async function playDaily(part){
   const key = dayKey(), rec = dailyGet(key)[part];
   if (rec && rec.done) return;
+  if (part === "lingo") { $("dailyStatus").textContent = ""; await playDailyLingo(key); window.scrollTo({ top: 0 }); return; }
   $("dailyStatus").textContent = "Getting today's puzzles ready…";
   let P;
   try { P = await dailyPuzzles(key); }
@@ -3993,6 +4105,7 @@ function shareText(key){
     `🔤 Letters: ${L.done ? (L.word ? `${L.word.length} letters` : "no word") + (L.max ? ` (best possible ${L.max})` : "") : "missed"}`,
     `🔢 Numbers: ${Nm.done ? (Nm.d === 0 ? "exact ✅" : `${Nm.d} away`) : "missed"}`,
     `🧩 Conundrum: ${C.done ? (C.won ? `solved in ${C.secs}s ✅` : "not solved ❌") : "missed"}`,
+    ...(r.lingo || key >= LINGO_FROM ? [`🟥 Lingo: ${(r.lingo || {}).done ? `${r.lingo.solved}/${r.lingo.of} words, ${r.lingo.score} pts` : "missed"}`] : []),
     `⭐ ${BONUS_NAME[kind] || "Bonus"}: ${B.done ? (B.gaveUp ? "gave up" : fmtSecs(B.secs) + (B.helped ? " (with help)" : " ✅")) : "missed"}`,
     `🔥 Streak: ${st.cur} day${st.cur === 1 ? "" : "s"}`
   ].join("\n");
@@ -4058,11 +4171,12 @@ function renderWotd(){
 function dailyLine(part, rec, P){
   const st = partState(rec);
   if (st === "missed") return "Didn't finish, no score";
-  if (st === "started") return part === "bonus" ? "In progress" : "In progress…";
+  if (st === "started") return part === "bonus" || part === "lingo" ? "In progress" : "In progress…";
   if (st === "todo") return "Not played yet";
   if (part === "letters") return rec.word ? `${rec.word.toUpperCase()} · ${rec.pts} pts${rec.max ? ` (best possible: ${rec.max} letters)` : ""}` : "No word, 0 pts";
   if (part === "numbers") return rec.d === 0 ? "Spot on · 10 pts" : `${rec.d} away · ${rec.pts} pts`;
   if (part === "conundrum") return rec.won ? `Solved in ${rec.secs}s · 10 pts` : "Not solved";
+  if (part === "lingo") return `${rec.solved} of ${rec.of} words · ${rec.score} pts`;
   return rec.gaveUp ? "Gave up" : `Solved in ${fmtSecs(rec.secs)}${rec.helped ? " (with help)" : ""}`;
 }
 function renderToday(){
@@ -4070,15 +4184,15 @@ function renderToday(){
   const bonusKind = P ? P.bonus : ["binary", "nono", "abc"][((Math.round((keyToDate(key) - new Date(2026, 0, 1)) / 864e5) % 3) + 3) % 3];
   $("todayDate").textContent = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
   $("streakBadge").textContent = st.cur ? `🔥 ${st.cur}-day streak` : "";
-  const parts = [["letters", "🔤", "Letters"], ["numbers", "🔢", "Numbers"], ["conundrum", "🧩", "Conundrum"], ["bonus", "⭐", `Bonus: ${BONUS_NAME[bonusKind]}`]];
+  const parts = [["letters", "🔤", "Letters"], ["numbers", "🔢", "Numbers"], ["conundrum", "🧩", "Conundrum"], ["lingo", "🟥", "Lingo"], ["bonus", "⭐", `Bonus: ${BONUS_NAME[bonusKind]}`]];
   $("dailyParts").innerHTML = parts.map(([p, icon, name]) => {
     const s = partState(rec[p]), done = s === "done" || s === "missed";
     const btn = done ? `<span class="tick" aria-label="Done">✓</span>`
-      : `<button class="btn" data-daily="${p}">${s === "started" && p === "bonus" ? "Carry on" : "Play"}</button>`;
+      : `<button class="btn" data-daily="${p}">${s === "started" && (p === "bonus" || p === "lingo") ? "Carry on" : "Play"}</button>`;
     return `<div class="dpart${done ? " done" : ""}"><span class="dicon" aria-hidden="true">${icon}</span>
       <div class="dtext"><b>${esc(name)}</b><span>${esc(dailyLine(p, rec[p], P || { bonus: bonusKind }))}</span></div>${btn}</div>`;
   }).join("");
-  const complete = dayComplete(rec);
+  const complete = dayComplete(rec, key);
   $("dailyShareRow").hidden = !complete;
   $("dailyDone").hidden = !complete;
   renderWotd();
@@ -4098,6 +4212,10 @@ function renderToday(){
     ["Rounds played", s.numbers.played], ["Spot on", s.numbers.exact], ["Average distance from target", avg(s.numbers.dist, s.numbers.played)],
     ["Conundrum"],
     ["Played", s.conundrum.played], ["Solved", s.conundrum.solved], ["Fastest", s.conundrum.best ? `${s.conundrum.best}s` : "–"],
+    ["Lingo"],
+    ["Games played", s.lingo.games], ["Words solved", `${s.lingo.solved} of ${s.lingo.words}`], ["Best score", s.lingo.best],
+    ["Spelling Bee"],
+    ["Hives played", s.bee.puzzles], ["Words found", s.bee.words], ["Pangrams", s.bee.pangrams], ["Best rank", s.bee.puzzles ? BEE_RANKS[s.bee.bestRank][0] : "–"],
     ["Puzzles solved"],
     ["Sudoku", s.solved.sudoku], ["ABC Logic", s.solved.abc], ["Nonogram", s.solved.nono], ["Binary", s.solved.binary]
   ];
@@ -4175,6 +4293,336 @@ $("resetAll").addEventListener("click", () => {
   location.reload();
 });
 
+/* ================= EVERYDAY WORDS (for Lingo and Spelling Bee answers) ================= */
+// The British list says what's a word; a frequency list (from film and TV subtitles) says what's an everyday word
+const FREQ_URL = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_50k.txt";
+// Answers only: nobody wants these as a daily puzzle. Guesses can still be anything in the dictionary.
+const RUDE = new Set(("arse arses bitch bitches bastard bastards bollock bollocks boob boobs cock cocks crap dick dicks dildo dyke fag fags faggot " +
+  "fuck fucks fucked fucker fucking cunt cunts nigga nigger paki pakis piss pissed porn prick pricks rape raped rapes rapist retard retards " +
+  "shit shits shitty slut sluts spic tits titty tranny twat twats wank wanker wankers whore whores nazi nazis kike chink chinks homo homos " +
+  "horny penis vagina boner sperm semen anal anus orgasm hooker hookers pimp pimps").split(" "));
+const isRude = w => RUDE.has(w) || /fuck|shit|cunt|nigg|fagg|wank/.test(w);
+let CORE = null, corePromise = null;
+function loadCore(){
+  if (!corePromise) corePromise = (async () => {
+    const [, text] = await Promise.all([loadLists(), getText(FREQ_URL)]);
+    const freq = new Map();
+    text.split(/\r?\n/).slice(0, 30000).forEach((line, i) => { const w = line.split(" ")[0]; if (/^[a-z]+$/.test(w) && !freq.has(w)) freq.set(w, i); });
+    const ok = w => WORDSET.has(w) && !isRude(w);
+    const lingo = { 4: [], 5: [], 6: [] };
+    for (const [w, r] of freq) {
+      if (r >= 20000 || !lingo[w.length] || !ok(w)) continue;
+      if (w.endsWith("s") && WORDSET.has(w.slice(0, -1))) continue;     // no plain plurals as answers
+      lingo[w.length].push(w);
+    }
+    const bee = [...freq.keys()].filter(w => w.length >= 4 && ok(w));
+    CORE = { freq, lingo, bee };
+    return CORE;
+  })().catch(e => { corePromise = null; throw e; });
+  return corePromise;
+}
+
+/* ================= LINGO ================= */
+const LINGO_LENGTHS = [4, 5, 6], LINGO_TRIES = 5, LINGO_SECS = 15;
+const lgClock = makeClock($("lgBar"), $("lgTime"), LINGO_SECS);
+let LG = null;     // { words, idx, rows:[{g, m}], buf, known:{pos:letter}, hints, score, solved, timed, daily, over, wordOver }
+function lgSave(){ store.set("bd-lingo", LG); }
+// Lingo scoring of a guess: 2 = right letter, right place (red square); 1 = in the word, wrong place (yellow circle)
+function lingoMarks(guess, ans){
+  const m = Array(ans.length).fill(0), left = {};
+  for (let i = 0; i < ans.length; i++) { if (guess[i] === ans[i]) m[i] = 2; else left[ans[i]] = (left[ans[i]] || 0) + 1; }
+  for (let i = 0; i < ans.length; i++) if (m[i] !== 2 && left[guess[i]]) { m[i] = 1; left[guess[i]]--; }
+  return m;
+}
+const lgWord = () => LG.words[LG.idx];
+function lgStatus(msg, cls){ const el = $("lgMsg"); el.innerHTML = msg || ""; el.className = "verdict" + (cls ? " " + cls : ""); }
+function lgKnown(){
+  // letters pinned so far: the first letter, any red squares, and any revealed letters
+  const w = lgWord(), k = { 0: w[0], ...LG.known };
+  for (const r of LG.rows) r.m.forEach((v, i) => { if (v === 2) k[i] = w[i]; });
+  return k;
+}
+function lgRender(){
+  if (!LG) { $("lgBoard").innerHTML = ""; $("lgKeys").innerHTML = ""; return; }
+  const w = lgWord(), n = w.length, known = lgKnown();
+  $("lgRound").textContent = LG.over ? "Game over" : `Word ${LG.idx + 1} of ${LG.words.length} · ${n} letters`;
+  $("lgScore").textContent = `${LG.score} pts`;
+  $("lgBoard").style.setProperty("--n", n);
+  let html = "";
+  for (let r = 0; r < LINGO_TRIES; r++) {
+    const row = LG.rows[r], cur = !row && r === LG.rows.length && !LG.wordOver;
+    html += `<div class="lg-row${cur ? " cur" : ""}">`;
+    for (let i = 0; i < n; i++) {
+      if (row) {
+        const ch = row.g ? row.g[i] : "", cls = row.g ? ["miss", "near", "hit"][row.m[i]] : "lost";
+        html += `<span class="lg-t ${cls}">${ch}</span>`;
+      } else if (cur) {
+        const ch = LG.buf[i];
+        html += ch ? `<span class="lg-t typed">${ch}</span>` : `<span class="lg-t ghost">${known[i] || ""}</span>`;
+      } else html += `<span class="lg-t"></span>`;
+    }
+    html += `</div>`;
+  }
+  if (LG.wordOver) html += `<div class="lg-row reveal">${[...w].map((c, i) => `<span class="lg-t ${LG.rows.some(r => r.g === w) ? "hit" : "ans"}">${c}</span>`).join("")}</div>`;
+  $("lgBoard").innerHTML = html;
+  // Keyboard: each key shows the best thing we've learned about that letter
+  const st = {};
+  for (const r of LG.rows) if (r.g) [...r.g].forEach((c, i) => st[c] = Math.max(st[c] ?? -1, r.m[i]));
+  const keyRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+  $("lgKeys").innerHTML = keyRows.map((kr, i) => `<div class="kb-row">${i === 2 ? `<button class="kb wide" data-k="Enter">Enter</button>` : ""}${
+    [...kr].map(c => `<button class="kb${st[c] === 2 ? " hit" : st[c] === 1 ? " near" : st[c] === 0 ? " miss" : ""}" data-k="${c}">${c}</button>`).join("")
+  }${i === 2 ? `<button class="kb wide" data-k="Backspace" aria-label="Delete">⌫</button>` : ""}</div>`).join("");
+  $("lgHint").disabled = LG.over || LG.wordOver || Object.keys(lgKnown()).length >= n - 1;
+  $("lgNext").hidden = !LG.wordOver || LG.over;
+  $("lgPlay").hidden = false;
+}
+function lgStartWord(){
+  LG.rows = []; LG.known = {}; LG.hints = 0; LG.wordOver = false;
+  LG.buf = [lgWord()[0]];
+  lgStatus(""); lgRender(); lgSave();
+  lgTick();
+}
+function lgTick(){
+  lgClock.reset();
+  if (LG && LG.timed && !LG.wordOver && !LG.over) lgClock.start(() => lgLose("Too slow! That go's gone."));
+}
+function lgLose(msg){
+  if (!LG || LG.wordOver) return;
+  LG.rows.push({ g: "", m: [] });
+  lgStatus(esc(msg), "no");
+  lgAfterGuess(false);
+}
+function lgAfterGuess(won){
+  const w = lgWord();
+  if (won) {
+    const pts = Math.max(10, w.length * 10 + (LINGO_TRIES - LG.rows.length) * 10 - LG.hints * 10);
+    LG.score += pts; LG.solved++;
+    lgStatus(`Lingo! ${w.toUpperCase()}: ${pts} points.`, "ok");
+    LG.wordOver = true;
+  } else if (LG.rows.length >= LINGO_TRIES) {
+    lgStatus(`Out of goes. It was <b>${w.toUpperCase()}</b>.`, "no");
+    LG.wordOver = true;
+  }
+  if (LG.wordOver) {
+    lgClock.reset();
+    $("lgMeaning").innerHTML = `<button class="chip" data-word="${w}">What does ${w.toUpperCase()} mean?</button>`;
+    if (LG.idx === LG.words.length - 1) lgFinish();
+  } else {
+    LG.buf = [w[0]];
+    lgTick();
+  }
+  lgRender(); lgSave();
+}
+function lgFinish(){
+  LG.over = true;
+  const n = LG.words.length;
+  lgStatus($("lgMsg").innerHTML + `<br>Game over: ${LG.solved} of ${n} words, <b>${LG.score} points</b>.`, LG.solved ? "ok" : "no");
+  afterLingo(LG.score, LG.solved, n, LG.daily);
+  if (LG.daily) backToToday($("lgMsg"));
+}
+async function lgSubmit(){
+  if (!LG || LG.wordOver || LG.over) return;
+  const w = lgWord(), g = LG.buf.join("");
+  if (g.length < w.length) { lgStatus(`Fill all ${w.length} letters.`, "no"); return; }
+  if (!WORDSET.has(g)) { lgStatus(`“${g.toUpperCase()}” isn't in the word list. Have another go.`, "no"); lgShake(); return; }
+  LG.rows.push({ g, m: lingoMarks(g, w) });
+  lgStatus("");
+  lgAfterGuess(g === w);
+}
+function lgShake(){ const r = $("lgBoard").querySelector(".lg-row.cur"); if (r) { r.classList.remove("shake"); void r.offsetWidth; r.classList.add("shake"); } }
+function lgKey(k){
+  if (!LG || LG.wordOver || LG.over) return;
+  const n = lgWord().length;
+  if (k === "Enter") return lgSubmit();
+  if (k === "Backspace") { if (LG.buf.length > 1) LG.buf.pop(); lgRender(); return; }
+  if (/^[a-z]$/.test(k) && LG.buf.length < n) { LG.buf.push(k); lgRender(); }
+}
+function lgHint(){
+  if (!LG || LG.wordOver || LG.over) return;
+  const w = lgWord(), known = lgKnown();
+  const i = [...w].findIndex((c, j) => !(j in known));
+  if (i < 0) return;
+  LG.known[i] = w[i]; LG.hints++;
+  lgStatus(`Letter ${i + 1} is ${w[i].toUpperCase()} (−10 points if you get it).`);
+  lgRender(); lgSave();
+}
+async function newLingo(daily){
+  if (!daily && LG && !LG.over && LG.daily && !confirm("You're in the middle of today's daily Lingo. Start a practice game instead? The daily one will count as finished.")) return;
+  if (LG && !LG.over && LG.daily && !daily) { LG.over = true; afterLingo(LG.score, LG.solved, LG.words.length, LG.daily); }
+  $("lgPlay").hidden = false;
+  lgStatus("Getting the words ready…");
+  let core;
+  try { core = await loadCore(); } catch { lgStatus("Couldn't load the word lists. Check your connection and try again.", "no"); return false; }
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const words = daily ? withRandom(rngFrom(`${daily}|lingo`), () => LINGO_LENGTHS.map(n => pick(core.lingo[n]))) : LINGO_LENGTHS.map(n => pick(core.lingo[n]));
+  LG = { words, idx: 0, rows: [], buf: [], known: {}, hints: 0, score: 0, solved: 0, timed: daily ? true : $("lgTimed").checked, daily: daily || null, over: false, wordOver: false };
+  $("lgMeaning").innerHTML = "";
+  $("lgNew").textContent = "New game";
+  lgStartWord();
+  return true;
+}
+$("lgKeys").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) lgKey(b.dataset.k); });
+$("lgNew").addEventListener("click", () => newLingo(null));
+$("lgNext").addEventListener("click", () => { if (!LG || !LG.wordOver || LG.over) return; LG.idx++; $("lgMeaning").innerHTML = ""; lgStartWord(); });
+$("lgHint").addEventListener("click", lgHint);
+$("lgTimed").addEventListener("change", e => { store.set("bd-lingo-timed", e.target.checked); if (LG && !LG.daily) { LG.timed = e.target.checked; lgTick(); lgSave(); } });
+function loadLingo(){
+  $("lgTimed").checked = store.get("bd-lingo-timed", true);
+  const s = store.get("bd-lingo", null);
+  if (s && Array.isArray(s.words) && s.words.length && !s.over) { LG = s; lgRender(); lgStatus(s.wordOver ? "" : "Welcome back. Carry on where you left off."); }
+  else $("lgPlay").hidden = true;
+}
+
+/* ================= SPELLING BEE ================= */
+const BEE_RANKS = [["Beginner", 0], ["Warming up", 2], ["Moving up", 5], ["Good", 8], ["Solid", 15], ["Nice", 25], ["Great", 40], ["Amazing", 50], ["Brainbox", 70], ["Queen Bee", 100]];
+let BEE = null, beeBuf = "";
+const maskOf = w => { let m = 0; for (const c of w) m |= 1 << (c.charCodeAt(0) - 97); return m; };
+const beePoints = (w, pangram) => (w.length === 4 ? 1 : w.length) + (pangram ? 7 : 0);
+function beeSave(){ store.set("bd-bee", BEE); }
+function beeRank(){
+  const pct = BEE.max ? BEE.score / BEE.max * 100 : 0;
+  let r = 0; BEE_RANKS.forEach(([, p], i) => { if (pct >= p) r = i; });
+  if (r === BEE_RANKS.length - 1 && BEE.answers.some(w => !BEE.found.includes(w))) r--;  // Queen Bee means every word
+  return r;
+}
+function beeMake(core){
+  const setOK = core.bee.filter(w => w.length >= 7 && !w.includes("s"));
+  const pangramWords = setOK.filter(w => { const m = maskOf(w); let k = 0; for (let x = m; x; x &= x - 1) k++; return k === 7; });
+  const masks = core.bee.map(w => [w, maskOf(w)]);
+  for (let t = 0; t < 400; t++) {
+    const p = pangramWords[Math.floor(Math.random() * pangramWords.length)], set = maskOf(p);
+    const letters = [...new Set(p)];
+    for (const centre of shuffle(letters.slice())) {
+      const cb = 1 << (centre.charCodeAt(0) - 97);
+      const answers = masks.filter(([w, m]) => (m & ~set) === 0 && (m & cb)).map(([w]) => w).sort();
+      if (answers.length < 18 || answers.length > 60) continue;
+      const pangrams = answers.filter(w => maskOf(w) === set);
+      const outer = shuffle(letters.filter(c => c !== centre));
+      const max = answers.reduce((a, w) => a + beePoints(w, pangrams.includes(w)), 0);
+      return { centre, outer, answers, pangrams, found: [], bonus: [], score: 0, max, started: Date.now(), best: 0 };
+    }
+  }
+  return null;
+}
+function beeStatus(msg, cls){ const el = $("beeMsg"); el.innerHTML = msg || ""; el.className = "bee-msg" + (cls ? " " + cls : ""); }
+function beeRender(){
+  if (!BEE) { $("beePlay").hidden = true; return; }
+  $("beePlay").hidden = false;
+  const hexes = [BEE.centre, ...BEE.outer];
+  $("beeHive").innerHTML = hexes.map((c, i) => `<button class="hex${i === 0 ? " centre" : ""}" data-l="${c}" style="--i:${i}" aria-label="${c}"><span>${c}</span></button>`).join("");
+  $("beeWord").innerHTML = beeBuf ? [...beeBuf].map(c => `<span class="${c === BEE.centre ? "c" : BEE.outer.includes(c) ? "" : "x"}">${c}</span>`).join("") : `<span class="ph">Type or tap letters</span>`;
+  const r = beeRank();
+  $("beeRank").textContent = BEE_RANKS[r][0];
+  $("beeScore").textContent = BEE.score;
+  $("beeDots").innerHTML = BEE_RANKS.map((_, i) => `<span class="${i <= r ? "on" : ""}${i === r ? " now" : ""}"></span>`).join("");
+  const n = BEE.found.length;
+  $("beeCount").textContent = `You've found ${n} word${n === 1 ? "" : "s"}${BEE.bonus.length ? ` (plus ${BEE.bonus.length} bonus)` : ""}`;
+  $("beeFound").innerHTML = [...BEE.found].sort().map(w => `<button class="chip${BEE.pangrams.includes(w) ? " pg" : ""}" data-word="${w}">${w}</button>`).join("")
+    + [...BEE.bonus].sort().map(w => `<button class="chip rare" data-word="${w}" title="Bonus word">${w}</button>`).join("");
+  // Hints: how many words are left, by first letter and length
+  const left = BEE.answers.filter(w => !BEE.found.includes(w));
+  const lens = [...new Set(BEE.answers.map(w => w.length))].sort((a, b) => a - b);
+  const firsts = [...new Set(BEE.answers.map(w => w[0]))].sort();
+  let t = `<table class="bee-grid"><tr><th></th>${lens.map(l => `<th>${l}</th>`).join("")}<th>Σ</th></tr>`;
+  for (const f of firsts) {
+    const row = lens.map(l => left.filter(w => w[0] === f && w.length === l).length);
+    t += `<tr><th>${f.toUpperCase()}</th>${row.map(v => `<td>${v || "–"}</td>`).join("")}<td><b>${row.reduce((a, b) => a + b, 0)}</b></td></tr>`;
+  }
+  t += `</table><p class="hint">${left.length} word${left.length === 1 ? "" : "s"} to go, ${BEE.pangrams.filter(w => !BEE.found.includes(w)).length} of them using all seven letters. Total points available: ${BEE.max}.</p>`;
+  $("beeHints").innerHTML = t;
+}
+function beeType(c){
+  if (!BEE || beeBuf.length >= 19) return;
+  beeBuf += c; beeStatus(""); beeRender();
+}
+function beeEnter(){
+  if (!BEE) return;
+  const w = beeBuf; beeBuf = "";
+  const fail = msg => { beeStatus(msg, "no"); beeRender(); const el = $("beeWord"); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
+  if (!w) return beeRender();
+  if (w.length < 4) return fail("Too short: four letters or more.");
+  if (!w.includes(BEE.centre)) return fail(`Must use the centre letter, ${BEE.centre.toUpperCase()}.`);
+  if ([...w].some(c => c !== BEE.centre && !BEE.outer.includes(c))) return fail("Only the letters in the hive.");
+  if (BEE.found.includes(w) || BEE.bonus.includes(w)) return fail("Already found.");
+  const before = beeRank();
+  if (BEE.answers.includes(w)) {
+    const pg = BEE.pangrams.includes(w), pts = beePoints(w, pg);
+    BEE.found.push(w); BEE.score += pts;
+    beeStatus(pg ? `Pangram! All seven letters: +${pts} 🐝` : `${["", "", "", "", "Good!", "Nice!", "Great!", "Excellent!"][Math.min(w.length, 7)] || "Superb!"} +${pts}`, "ok");
+    afterBee(w, pg);
+  } else if (WORDSET.has(w) && !isRude(w)) {
+    const pts = beePoints(w, false);
+    BEE.bonus.push(w); BEE.score += pts;
+    beeStatus(`Bonus word! It's in the dictionary but not on today's everyday list: +${pts}`, "ok");
+    afterBee(w, false);
+  } else return fail("Not in the word list.");
+  const after = beeRank();
+  if (after > before) beeStatus($("beeMsg").innerHTML + ` <b>New rank: ${BEE_RANKS[after][0]}!</b>`, "ok");
+  BEE.best = Math.max(BEE.best || 0, after);
+  bump(s => { s.bee.bestRank = Math.max(s.bee.bestRank || 0, after); });
+  beeSave(); beeRender();
+}
+function afterBee(w, pangram){ bump(s => { s.bee.words++; if (pangram) s.bee.pangrams++; }); }
+async function newBee(){
+  if (BEE && BEE.found.length && !BEE.gaveUp && !confirm("Start a new hive? You'll lose this one.")) return;
+  beeStatus("Building a new hive…");
+  let core;
+  try { core = await loadCore(); } catch { beeStatus("Couldn't load the word lists. Check your connection and try again.", "no"); return; }
+  await wait(20);
+  const b = beeMake(core);
+  if (!b) { beeStatus("Couldn't make a hive just now. Try again.", "no"); return; }
+  BEE = b; beeBuf = ""; $("beeAll").innerHTML = "";
+  bump(s => s.bee.puzzles++);
+  beeStatus(`${BEE.answers.length} words to find, including ${BEE.pangrams.length === 1 ? "a pangram" : `${BEE.pangrams.length} pangrams`} that use${BEE.pangrams.length === 1 ? "s" : ""} all seven letters.`);
+  beeSave(); beeRender();
+}
+$("beeHive").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (b) beeType(b.dataset.l); });
+$("beeDel").addEventListener("click", () => { beeBuf = beeBuf.slice(0, -1); beeRender(); });
+$("beeShuffle").addEventListener("click", () => { if (BEE) { shuffle(BEE.outer); beeSave(); beeRender(); } });
+$("beeEnter").addEventListener("click", beeEnter);
+$("beeNew").addEventListener("click", newBee);
+$("beeGiveUp").addEventListener("click", () => {
+  if (!BEE) return;
+  const left = BEE.answers.filter(w => !BEE.found.includes(w));
+  if (!left.length) return;
+  if (!BEE.gaveUp && !confirm(`Show the ${left.length} word${left.length === 1 ? "" : "s"} you haven't found?`)) return;
+  BEE.gaveUp = true; beeSave();
+  $("beeAll").innerHTML = `<h3>Words you missed</h3><div class="chips">${left.map(w => `<button class="chip${BEE.pangrams.includes(w) ? " pg" : ""}" data-word="${w}">${w}</button>`).join("")}</div>`;
+});
+function loadBee(){
+  const s = store.get("bd-bee", null);
+  if (s && s.centre && Array.isArray(s.answers)) { BEE = s; beeRender(); }
+}
+
+/* ---------- keyboard for both games ---------- */
+document.addEventListener("keydown", e => {
+  if ($("tab-countdown").hidden || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName)) return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (!$("cd-lingo").hidden) {
+    if (k === "Enter" || k === "Backspace" || /^[a-z]$/.test(k)) { e.preventDefault(); lgKey(k); }
+  } else if (!$("cd-bee").hidden && BEE) {
+    if (k === "Enter") { e.preventDefault(); beeEnter(); }
+    else if (k === "Backspace") { e.preventDefault(); beeBuf = beeBuf.slice(0, -1); beeRender(); }
+    else if (k === " ") { e.preventDefault(); shuffle(BEE.outer); beeRender(); }
+    else if (/^[a-z]$/.test(k)) { e.preventDefault(); beeType(k); }
+  }
+});
+
+/* ---------- stats and the daily for Lingo ---------- */
+function afterLingo(score, solved, of, daily){
+  bump(s => { s.lingo.games++; s.lingo.solved += solved; s.lingo.words += of; s.lingo.best = Math.max(s.lingo.best, score); });
+  if (daily) {
+    dailySet("lingo", { done: true, score, solved, of }, daily);
+    if (DAILY_ACTIVE && DAILY_ACTIVE.part === "lingo") DAILY_ACTIVE = null;
+  }
+}
+async function playDailyLingo(key){
+  showTab("countdown"); showCd("lingo");
+  if (LG && LG.daily === key && !LG.over) { lgRender(); lgTick(); return; }      // carry on
+  if (LG && !LG.over && !LG.daily && LG.rows.length && !confirm("Start today's daily Lingo? Your practice game will be dropped.")) return;
+  if (await newLingo(key)) { DAILY_ACTIVE = { key, part: "lingo" }; dailySet("lingo", { started: Date.now() }, key); }
+}
+
 /* ---------- start ---------- */
 renderRecent();
 renderFavs();
@@ -4184,6 +4632,8 @@ loadSudoku();
 loadABC();
 loadNono();
 loadBinary();
+loadLingo();
+loadBee();
 showPz(store.get("bd-pz", "crossword"));
 newLetters();
 resetNumbersUI();
